@@ -1,0 +1,59 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ppo-backend
+  labels:
+    app: ppo-backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: ppo-backend
+
+  template:
+    metadata:
+      labels:
+        app: ppo-backend
+
+    spec:
+      serviceAccountName: ppo-backend-sa
+      containers:
+        - name: adaptive-autoscaling-ppo
+          image: adaptive-autoscaling-ppo:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+              name: http
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+

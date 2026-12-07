@@ -1,0 +1,4 @@
+Method,Total Reward (Mean),Total Reward (Std),Total Cost (Mean),Total Cost (Std),Avg Response Time (Mean),Avg Response Time (Std),Avg CPU Utilization (%) (Mean),Avg CPU Utilization (%) (Std),SLA Violations (Mean),SLA Violations (Std),Scale Up (Mean),Scale Up (Std),Scale Down (Mean),Scale Down (Std),Maintain (Mean),Maintain (Std),Scaling Actions (Mean),Scaling Actions (Std)
+Improved PPO,-34.723,0.895,46.38,1.406,1.003,0.008,47.839,1.7,0.0,0.0,4.4,0.966,1.9,1.101,93.7,2.003,6.3,2.003
+Original PPO,-34.723,0.895,46.38,1.406,1.003,0.008,47.839,1.7,0.0,0.0,4.4,0.966,1.9,1.101,93.7,2.003,6.3,2.003
+Threshold,-43.397,4.09,44.91,2.099,1.219,0.21,51.702,1.092,1.5,1.434,26.0,3.496,23.4,3.373,50.6,6.818,49.4,6.818

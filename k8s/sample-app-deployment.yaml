@@ -1,0 +1,53 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: sample-workload
+  labels:
+    app: sample-workload
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: sample-workload
+
+  template:
+    metadata:
+      labels:
+        app: sample-workload
+
+    spec:
+      containers:
+        - name: sample-workload
+          image: ppo-sample-workload:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8090
+              name: http
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "128Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 3
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
